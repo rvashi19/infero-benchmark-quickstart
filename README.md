@@ -72,7 +72,7 @@ model = "gpt-4o-mini"
 
 # After: Infero
 client = OpenAI(base_url="https://api.infero.xyz/v1", api_key=os.environ["INFERO_API_KEY"])
-model = "gpt-oss-120b"   # must be an id from https://api.infero.xyz/v1/models
+model = "gpt-oss-120b"  # must be an id from https://api.infero.xyz/v1/models
 ```
 
 The key and the base URL change. The model id must be one that Infero serves. It isn't automatically the same string you used elsewhere: DeepInfra calls the same model `openai/gpt-oss-120b`.

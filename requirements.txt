@@ -9,4 +9,4 @@ streamlit>=1.37
 jsonschema>=4.20
 pytest>=8.0
 pytest-mock>=3.12
-ruff>=0.5
+ruff==0.17.6  # pinned: formatter output changes between versions

@@ -37,7 +37,7 @@ client.chat.completions.create(..., extra_headers={"Idempotency-Key": "order-123
 Infero's documented request extension:
 
 ```python
-extra_body={"provider": {"only": ["deepinfra"], "allow_fallbacks": False}}
+extra_body = {"provider": {"only": ["deepinfra"], "allow_fallbacks": False}}
 ```
 
 | Setting | Behaviour |
