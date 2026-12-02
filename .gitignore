@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+results/live/*
+!results/live/20261202-011336-live/
+results/demo/2*/
+.streamlit/secrets.toml

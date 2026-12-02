@@ -1,0 +1,1 @@
+{"note":"nightly canaries against every serving endpoint: tool-call conformance, code generation, unicode round-trip. Routes failing tool-call conformance never serve requests with tools.","results":{},"tool_gated_routes":[],"verified_models":[],"window_days":7}

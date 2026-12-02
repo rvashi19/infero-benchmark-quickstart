@@ -1,0 +1,4 @@
+{
+ "captured_at_utc": "2026-12-02T00:47:25Z",
+ "note": "Raw responses from Infero public endpoints and DeepInfra public model list, saved for offline demo mode. Refresh with: python -m benchmark.cli snapshot"
+}

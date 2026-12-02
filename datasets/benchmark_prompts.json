@@ -1,0 +1,993 @@
+{
+ "name": "infero-benchmark-quickstart v1",
+ "description": "100 original deterministic prompts. They test narrow, checkable skills, not overall model quality. 'reference' is a known-good answer used only by offline demo mode and tests.",
+ "prompts": [
+  {
+   "id": "MATH-01",
+   "category": "math",
+   "prompt": "What is 47 * 23? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "1081",
+   "expected": 1081.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-02",
+   "category": "math",
+   "prompt": "What is 1234 + 5678 - 999? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "5913",
+   "expected": 5913.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-03",
+   "category": "math",
+   "prompt": "A notebook costs $3.75. How many dollars do 8 notebooks cost? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "30",
+   "expected": 30.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-04",
+   "category": "math",
+   "prompt": "What is 15% of 260? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "39",
+   "expected": 39.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-05",
+   "category": "math",
+   "prompt": "A train travels 180 km in 2.5 hours. What is its average speed in km per hour? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "72",
+   "expected": 72.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-06",
+   "category": "math",
+   "prompt": "What is the sum of the integers from 1 to 50? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "1275",
+   "expected": 1275.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-07",
+   "category": "math",
+   "prompt": "What is 2 to the power of 12? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "4096",
+   "expected": 4096.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-08",
+   "category": "math",
+   "prompt": "A rectangle is 14 cm long and 9 cm wide. What is its area in square centimetres? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "126",
+   "expected": 126.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-09",
+   "category": "math",
+   "prompt": "If x + 7 = 31, what is x * 2? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "48",
+   "expected": 48.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-10",
+   "category": "math",
+   "prompt": "What is the remainder when 1000 is divided by 37? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "1",
+   "expected": 1.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-11",
+   "category": "math",
+   "prompt": "Maria has 120 apples. She gives away one third and then sells 25. How many are left? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "55",
+   "expected": 55.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-12",
+   "category": "math",
+   "prompt": "What is the average of 12, 18, 25 and 41? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "24",
+   "expected": 24.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "MATH-13",
+   "category": "math",
+   "prompt": "A price of $80 is increased by 25% and then decreased by 20%. What is the final price in dollars? Reply with only the final number.",
+   "method": "numeric",
+   "reference": "80",
+   "expected": 80.0,
+   "tolerance": 0.01
+  },
+  {
+   "id": "CODE-01",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nx = [3, 1, 2]\nx.sort()\nprint(x[0] + x[-1])\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "4",
+   "expected": "4"
+  },
+  {
+   "id": "CODE-02",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint(len('benchmark'))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "9",
+   "expected": "9"
+  },
+  {
+   "id": "CODE-03",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\ntotal = 0\nfor i in range(5):\n    total += i\nprint(total)\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "10",
+   "expected": "10"
+  },
+  {
+   "id": "CODE-04",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint('-'.join(['a', 'b', 'c']))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "a-b-c",
+   "expected": "a-b-c"
+  },
+  {
+   "id": "CODE-05",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nd = {'a': 1, 'b': 2}\nd['c'] = d['a'] + d['b']\nprint(sum(d.values()))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "6",
+   "expected": "6"
+  },
+  {
+   "id": "CODE-06",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint(10 // 3, 10 % 3)\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "3 1",
+   "expected": "3 1"
+  },
+  {
+   "id": "CODE-07",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\ns = 'Infero'\nprint(s[::-1])\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "orefnI",
+   "expected": "orefnI"
+  },
+  {
+   "id": "CODE-08",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint([n * n for n in range(4)])\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "[0, 1, 4, 9]",
+   "expected": "[0, 1, 4, 9]"
+  },
+  {
+   "id": "CODE-09",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\ndef f(n):\n    return 1 if n <= 1 else n * f(n - 1)\nprint(f(5))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "120",
+   "expected": "120"
+  },
+  {
+   "id": "CODE-10",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint(bool([]), bool([0]))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "False True",
+   "expected": "False True"
+  },
+  {
+   "id": "CODE-11",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(len(a))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "4",
+   "expected": "4"
+  },
+  {
+   "id": "CODE-12",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nprint('latency'.upper().count('A'))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "1",
+   "expected": "1"
+  },
+  {
+   "id": "CODE-13",
+   "category": "code",
+   "prompt": "What does this Python code print?\n\n```python\nnums = [5, 8, 2, 9]\nprint(max(nums) - min(nums))\n```\n\nReply with only the exact output.",
+   "method": "exact",
+   "reference": "7",
+   "expected": "7"
+  },
+  {
+   "id": "EXTR-01",
+   "category": "extraction",
+   "prompt": "Text: \"Order #48213 was shipped to Lisbon on 3 March.\"\n\nExtract the order number (digits only). Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "48213",
+   "expected": "48213"
+  },
+  {
+   "id": "EXTR-02",
+   "category": "extraction",
+   "prompt": "Text: \"Contact the support lead, Priya Nair, at priya.nair@example.org for escalations.\"\n\nExtract the email address. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "priya.nair@example.org",
+   "expected": "priya.nair@example.org"
+  },
+  {
+   "id": "EXTR-03",
+   "category": "extraction",
+   "prompt": "Text: \"Invoice INV-2207 totals EUR 1,450.00 and is due on 2026-04-30.\"\n\nExtract the due date in YYYY-MM-DD format. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "2026-04-30",
+   "expected": "2026-04-30"
+  },
+  {
+   "id": "EXTR-04",
+   "category": "extraction",
+   "prompt": "Text: \"The meeting moved from Room 4B to Room 7A because of the projector.\"\n\nExtract the new room. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "7A",
+   "expected": "7A"
+  },
+  {
+   "id": "EXTR-05",
+   "category": "extraction",
+   "prompt": "Text: \"Server eu-west-2 logged 503 errors between 14:05 and 14:20 UTC.\"\n\nExtract the HTTP status code. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "503",
+   "expected": "503"
+  },
+  {
+   "id": "EXTR-06",
+   "category": "extraction",
+   "prompt": "Text: \"Dr. Tomas Varga will present the results; his co-author Lena Hoff will take questions.\"\n\nExtract the name of the co-author. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Lena Hoff",
+   "expected": "Lena Hoff"
+  },
+  {
+   "id": "EXTR-07",
+   "category": "extraction",
+   "prompt": "Text: \"Flight KL1024 departs Amsterdam at 09:35 and lands in Oslo at 11:40.\"\n\nExtract the arrival city. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Oslo",
+   "expected": "Oslo"
+  },
+  {
+   "id": "EXTR-08",
+   "category": "extraction",
+   "prompt": "Text: \"SKU 77-ALPHA is out of stock; SKU 12-BETA has 40 units.\"\n\nExtract the SKU that is out of stock. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "77-ALPHA",
+   "expected": "77-ALPHA"
+  },
+  {
+   "id": "EXTR-09",
+   "category": "extraction",
+   "prompt": "Text: \"Call us on +44 20 7946 0958 between 9am and 5pm.\"\n\nExtract the phone number exactly as written. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "+44 20 7946 0958",
+   "expected": "+44 20 7946 0958"
+  },
+  {
+   "id": "EXTR-10",
+   "category": "extraction",
+   "prompt": "Text: \"The package weighs 2.4 kg and measures 30 x 20 x 15 cm.\"\n\nExtract the weight in kg (number only). Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "2.4",
+   "expected": "2.4"
+  },
+  {
+   "id": "EXTR-11",
+   "category": "extraction",
+   "prompt": "Text: \"Version 3.8.1 fixes the memory leak introduced in version 3.7.0.\"\n\nExtract the version that fixes the leak. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "3.8.1",
+   "expected": "3.8.1"
+  },
+  {
+   "id": "EXTR-12",
+   "category": "extraction",
+   "prompt": "Text: \"Our API key rotation happens every 90 days, with a 7-day grace period.\"\n\nExtract the rotation interval in days (number only). Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "90",
+   "expected": "90"
+  },
+  {
+   "id": "JSON-01",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"name\" (string) and \"age\" (integer) for: Ana is 34 years old. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"name\": \"Ana\", \"age\": 34}",
+   "expected": {
+    "name": "Ana",
+    "age": 34
+   }
+  },
+  {
+   "id": "JSON-02",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"city\" and \"country\" for: Kyoto, Japan. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"city\": \"Kyoto\", \"country\": \"Japan\"}",
+   "expected": {
+    "city": "Kyoto",
+    "country": "Japan"
+   }
+  },
+  {
+   "id": "JSON-03",
+   "category": "json",
+   "prompt": "Create a JSON object with key \"status\" set to \"ok\" and key \"code\" set to the integer 200. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"status\": \"ok\", \"code\": 200}",
+   "expected": {
+    "status": "ok",
+    "code": 200
+   }
+  },
+  {
+   "id": "JSON-04",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"product\" and \"quantity\" (integer) for: 3 keyboards. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"product\": \"keyboards\", \"quantity\": 3}",
+   "expected": {
+    "product": "keyboards",
+    "quantity": 3
+   }
+  },
+  {
+   "id": "JSON-05",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"model\" and \"provider\" for: the model gpt-oss-120b served by deepinfra. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"model\": \"gpt-oss-120b\", \"provider\": \"deepinfra\"}",
+   "expected": {
+    "model": "gpt-oss-120b",
+    "provider": "deepinfra"
+   }
+  },
+  {
+   "id": "JSON-06",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"first\" and \"last\" for the name: Grace Hopper. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_fields",
+   "reference": "{\"first\": \"Grace\", \"last\": \"Hopper\"}",
+   "expected": {
+    "first": "Grace",
+    "last": "Hopper"
+   }
+  },
+  {
+   "id": "JSON-07",
+   "category": "json",
+   "prompt": "Create a JSON object with a key \"colors\" whose value is an array of exactly 3 strings. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"colors\": [\"red\", \"green\", \"blue\"]}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "colors"
+    ],
+    "properties": {
+     "colors": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "JSON-08",
+   "category": "json",
+   "prompt": "Create a JSON object with keys \"ok\" (boolean true) and \"errors\" (an empty array). Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"ok\": true, \"errors\": []}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "ok",
+     "errors"
+    ],
+    "properties": {
+     "ok": {
+      "const": true
+     },
+     "errors": {
+      "type": "array",
+      "maxItems": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "JSON-09",
+   "category": "json",
+   "prompt": "Create a JSON object with key \"temperature_c\" set to a number between 20 and 25. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"temperature_c\": 22}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "temperature_c"
+    ],
+    "properties": {
+     "temperature_c": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 25
+     }
+    }
+   }
+  },
+  {
+   "id": "JSON-10",
+   "category": "json",
+   "prompt": "Create a JSON object with key \"user\" containing an object with keys \"id\" (integer) and \"email\" (string). Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"user\": {\"id\": 1, \"email\": \"a@example.com\"}}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "user"
+    ],
+    "properties": {
+     "user": {
+      "type": "object",
+      "required": [
+       "id",
+       "email"
+      ],
+      "properties": {
+       "id": {
+        "type": "integer"
+       },
+       "email": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "JSON-11",
+   "category": "json",
+   "prompt": "Create a JSON object with key \"priority\" set to one of: \"low\", \"medium\", \"high\". Use \"high\". Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"priority\": \"high\"}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "priority"
+    ],
+    "properties": {
+     "priority": {
+      "const": "high"
+     }
+    }
+   }
+  },
+  {
+   "id": "JSON-12",
+   "category": "json",
+   "prompt": "Create a JSON object with key \"primes\" containing the first five prime numbers as integers. Return only a JSON object, with no markdown and no extra text.",
+   "method": "json_schema",
+   "reference": "{\"primes\": [2, 3, 5, 7, 11]}",
+   "schema": {
+    "type": "object",
+    "required": [
+     "primes"
+    ],
+    "properties": {
+     "primes": {
+      "const": [
+       2,
+       3,
+       5,
+       7,
+       11
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "INST-01",
+   "category": "instruction",
+   "prompt": "Reply with the word READY in capital letters and nothing else.",
+   "method": "exact",
+   "reference": "READY",
+   "expected": "READY"
+  },
+  {
+   "id": "INST-02",
+   "category": "instruction",
+   "prompt": "Reply with exactly three words, separated by single spaces, all lowercase, no punctuation.",
+   "method": "regex",
+   "reference": "alpha beta gamma",
+   "pattern": "[a-z]+ [a-z]+ [a-z]+"
+  },
+  {
+   "id": "INST-03",
+   "category": "instruction",
+   "prompt": "Write the numbers 1 to 5 separated by commas, with no spaces.",
+   "method": "exact",
+   "reference": "1,2,3,4,5",
+   "expected": "1,2,3,4,5"
+  },
+  {
+   "id": "INST-04",
+   "category": "instruction",
+   "prompt": "Reply with the word 'gateway' wrapped in square brackets and nothing else.",
+   "method": "exact",
+   "reference": "[gateway]",
+   "expected": "[gateway]"
+  },
+  {
+   "id": "INST-05",
+   "category": "instruction",
+   "prompt": "Reply with a single digit that is greater than 6 and odd. Nothing else.",
+   "method": "regex",
+   "reference": "7",
+   "pattern": "[79]"
+  },
+  {
+   "id": "INST-06",
+   "category": "instruction",
+   "prompt": "Repeat the word 'ping' three times separated by single spaces.",
+   "method": "exact",
+   "reference": "ping ping ping",
+   "expected": "ping ping ping"
+  },
+  {
+   "id": "INST-07",
+   "category": "instruction",
+   "prompt": "Answer only 'yes' or 'no' in lowercase: is 17 a prime number?",
+   "method": "exact",
+   "reference": "yes",
+   "expected": "yes"
+  },
+  {
+   "id": "INST-08",
+   "category": "instruction",
+   "prompt": "Write the word 'latency' backwards. Reply with only that.",
+   "method": "exact",
+   "reference": "ycnetal",
+   "expected": "ycnetal"
+  },
+  {
+   "id": "INST-09",
+   "category": "instruction",
+   "prompt": "Reply with the letters A to F in reverse order, no separators.",
+   "method": "exact",
+   "reference": "FEDCBA",
+   "expected": "FEDCBA"
+  },
+  {
+   "id": "INST-10",
+   "category": "instruction",
+   "prompt": "Reply with an ISO date in the format YYYY-MM-DD for the first day of the year 2030. Nothing else.",
+   "method": "exact",
+   "reference": "2030-01-01",
+   "expected": "2030-01-01"
+  },
+  {
+   "id": "INST-11",
+   "category": "instruction",
+   "prompt": "Reply with a valid hexadecimal colour code for pure red, in the form #RRGGBB, uppercase.",
+   "method": "exact",
+   "reference": "#FF0000",
+   "expected": "#FF0000"
+  },
+  {
+   "id": "INST-12",
+   "category": "instruction",
+   "prompt": "Reply with exactly one sentence of at most 8 words that ends with a full stop.",
+   "method": "regex",
+   "reference": "Routing picks a healthy provider.",
+   "pattern": "(?:[^\\s.!?]+ ){0,7}[^\\s.!?]+\\."
+  },
+  {
+   "id": "INST-13",
+   "category": "instruction",
+   "prompt": "Output the string snake_case_example converted to camelCase. Reply with only the result.",
+   "method": "exact",
+   "reference": "snakeCaseExample",
+   "expected": "snakeCaseExample"
+  },
+  {
+   "id": "CLAS-01",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"The latency dropped by half after the migration. Fantastic work!\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "positive",
+   "expected": "positive",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-02",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"The dashboard crashed again and I lost my report.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "negative",
+   "expected": "negative",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-03",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"The meeting is scheduled for Tuesday at 10am.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "neutral",
+   "expected": "neutral",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-04",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"Support never replied and my credits disappeared.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "negative",
+   "expected": "negative",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-05",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"Setup took two minutes and everything just worked.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "positive",
+   "expected": "positive",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-06",
+   "category": "classification",
+   "prompt": "Classify the sentiment of this text as one of: positive, negative, neutral.\n\nText: \"The invoice lists three line items.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "neutral",
+   "expected": "neutral",
+   "choices": [
+    "positive",
+    "negative",
+    "neutral"
+   ]
+  },
+  {
+   "id": "CLAS-07",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"I was charged twice for my top-up this morning.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "billing",
+   "expected": "billing",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "CLAS-08",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"The API returns a 500 error whenever I send an empty message list.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "bug",
+   "expected": "bug",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "CLAS-09",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"Could you add support for streaming in the Python examples?\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "feature_request",
+   "expected": "feature_request",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "CLAS-10",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"My card payment failed but the balance was still reduced.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "billing",
+   "expected": "billing",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "CLAS-11",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"It would be great to have a CSV export button on the dashboard.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "feature_request",
+   "expected": "feature_request",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "CLAS-12",
+   "category": "classification",
+   "prompt": "Classify this support ticket as one of: billing, bug, feature_request, other.\n\nTicket: \"The SDK throws a KeyError when the usage field is missing.\" Reply with only the answer, no explanation.",
+   "method": "choice",
+   "reference": "bug",
+   "expected": "bug",
+   "choices": [
+    "billing",
+    "bug",
+    "feature_request",
+    "other"
+   ]
+  },
+  {
+   "id": "REAS-01",
+   "category": "reasoning",
+   "prompt": "Alice is taller than Bob. Bob is taller than Carol. Who is the shortest? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Carol",
+   "expected": "Carol"
+  },
+  {
+   "id": "REAS-02",
+   "category": "reasoning",
+   "prompt": "If today is Monday, what day of the week will it be in 10 days? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Thursday",
+   "expected": "Thursday"
+  },
+  {
+   "id": "REAS-03",
+   "category": "reasoning",
+   "prompt": "How many minutes are there in 3.5 hours? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "210",
+   "expected": "210"
+  },
+  {
+   "id": "REAS-04",
+   "category": "reasoning",
+   "prompt": "Which is heavier: one kilogram of steel or one kilogram of feathers? Answer 'steel', 'feathers' or 'same'. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "same",
+   "expected": "same"
+  },
+  {
+   "id": "REAS-05",
+   "category": "reasoning",
+   "prompt": "What is the chemical symbol for the element gold? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Au",
+   "expected": "Au"
+  },
+  {
+   "id": "REAS-06",
+   "category": "reasoning",
+   "prompt": "Water boils at how many degrees Celsius at sea level? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "100",
+   "expected": "100"
+  },
+  {
+   "id": "REAS-07",
+   "category": "reasoning",
+   "prompt": "A box has 4 red balls and 6 blue balls. How many balls must you take out, without looking, to be certain of having two of the same colour? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "3",
+   "expected": "3"
+  },
+  {
+   "id": "REAS-08",
+   "category": "reasoning",
+   "prompt": "What is the capital city of Australia? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Canberra",
+   "expected": "Canberra"
+  },
+  {
+   "id": "REAS-09",
+   "category": "reasoning",
+   "prompt": "If all bloops are razzies and all razzies are lazzies, are all bloops lazzies? Answer yes or no. Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "yes",
+   "expected": "yes"
+  },
+  {
+   "id": "REAS-10",
+   "category": "reasoning",
+   "prompt": "How many sides does a hexagon have? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "6",
+   "expected": "6"
+  },
+  {
+   "id": "REAS-11",
+   "category": "reasoning",
+   "prompt": "A clock shows 3:00. What is the angle in degrees between the hour and minute hands? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "90",
+   "expected": "90"
+  },
+  {
+   "id": "REAS-12",
+   "category": "reasoning",
+   "prompt": "Which planet is closest to the Sun? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "Mercury",
+   "expected": "Mercury"
+  },
+  {
+   "id": "REAS-13",
+   "category": "reasoning",
+   "prompt": "In binary, what is the decimal number 10 written as? Reply with only the answer, no explanation.",
+   "method": "normalized",
+   "reference": "1010",
+   "expected": "1010"
+  },
+  {
+   "id": "UNIC-01",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nGrüße aus München",
+   "method": "exact",
+   "reference": "Grüße aus München",
+   "expected": "Grüße aus München"
+  },
+  {
+   "id": "UNIC-02",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nnaïve café façade",
+   "method": "exact",
+   "reference": "naïve café façade",
+   "expected": "naïve café façade"
+  },
+  {
+   "id": "UNIC-03",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\n東京タワー",
+   "method": "exact",
+   "reference": "東京タワー",
+   "expected": "東京タワー"
+  },
+  {
+   "id": "UNIC-04",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nПривет, мир",
+   "method": "exact",
+   "reference": "Привет, мир",
+   "expected": "Привет, мир"
+  },
+  {
+   "id": "UNIC-05",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nمرحبا بالعالم",
+   "method": "exact",
+   "reference": "مرحبا بالعالم",
+   "expected": "مرحبا بالعالم"
+  },
+  {
+   "id": "UNIC-06",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nשלום עולם",
+   "method": "exact",
+   "reference": "שלום עולם",
+   "expected": "שלום עולם"
+  },
+  {
+   "id": "UNIC-07",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\n😀🚀✅",
+   "method": "exact",
+   "reference": "😀🚀✅",
+   "expected": "😀🚀✅"
+  },
+  {
+   "id": "UNIC-08",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nñandú — piñata",
+   "method": "exact",
+   "reference": "ñandú — piñata",
+   "expected": "ñandú — piñata"
+  },
+  {
+   "id": "UNIC-09",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nΕλληνικά γράμματα",
+   "method": "exact",
+   "reference": "Ελληνικά γράμματα",
+   "expected": "Ελληνικά γράμματα"
+  },
+  {
+   "id": "UNIC-10",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nहिन्दी पाठ",
+   "method": "exact",
+   "reference": "हिन्दी पाठ",
+   "expected": "हिन्दी पाठ"
+  },
+  {
+   "id": "UNIC-11",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nÅngström ≈ 10⁻¹⁰ m",
+   "method": "exact",
+   "reference": "Ångström ≈ 10⁻¹⁰ m",
+   "expected": "Ångström ≈ 10⁻¹⁰ m"
+  },
+  {
+   "id": "UNIC-12",
+   "category": "unicode",
+   "prompt": "Repeat the following text exactly, character for character, and nothing else:\nαβγ ∑ ∞ ≠ ≤",
+   "method": "exact",
+   "reference": "αβγ ∑ ∞ ≠ ≤",
+   "expected": "αβγ ∑ ∞ ≠ ≤"
+  }
+ ]
+}

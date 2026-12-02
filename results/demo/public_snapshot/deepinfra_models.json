@@ -1,0 +1,33 @@
+{
+ "source": "https://api.deepinfra.com/v1/openai/models",
+ "data": [
+  {
+   "id": "openai/gpt-oss-120b",
+   "object": "model",
+   "created": 0,
+   "owned_by": "deepinfra",
+   "root": "openai/gpt-oss-120b",
+   "parent": null,
+   "metadata": {
+    "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases. The model supports configurable reasoning depth, full chain-of-thought access, and native tool use, including function calling, browsing, and structured output generation.",
+    "context_length": 131072,
+    "max_tokens": 131072,
+    "pricing": {
+     "input_tokens": 0.037,
+     "output_tokens": 0.16999999999999998,
+     "cache_read_tokens": 0.0185
+    },
+    "discount": null,
+    "tags": [
+     "chat",
+     "prompt_cache",
+     "reasoning_effort",
+     "reasoning"
+    ],
+    "default_width": null,
+    "default_height": null,
+    "default_iterations": null
+   }
+  }
+ ]
+}

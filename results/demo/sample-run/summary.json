@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "run_id": "20261202-005701-demo",
+  "synthetic": true,
+  "started_at": "2026-12-02T00:57:01Z",
+  "finished_at": "2026-12-02T00:57:01Z",
+  "prompts": 100,
+  "warmup": 1,
+  "seed": 42,
+  "timeout_s": 60.0,
+  "retries": 0,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "dataset": "C:\\Users\\raviv\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\c7117cbd-1f14-4891-b84d-7df780a8a3fc\\76cc6eb1-b192-41ae-9f2e-dcd23bdc0681\\scratch-2026-12-02-e7b67d\\infero-benchmark-quickstart\\datasets\\benchmark_prompts.json",
+  "target_models": {
+   "direct": "openai/gpt-oss-120b",
+   "infero-auto": "gpt-oss-120b",
+   "infero-pinned": "gpt-oss-120b"
+  },
+  "target_routing": {
+   "direct": null,
+   "infero-auto": null,
+   "infero-pinned": {
+    "provider": {
+     "only": [
+      "deepinfra"
+     ],
+     "allow_fallbacks": false
+    }
+   }
+  },
+  "prices": {
+   "direct": {
+    "input_per_m": 0.037,
+    "output_per_m": 0.17,
+    "source": "snapshot:deepinfra_models.json (from https://api.deepinfra.com/v1/openai/models)",
+    "fetched_at": "2026-12-02T00:47:25Z"
+   },
+   "infero-auto": {
+    "input_per_m": 0.039,
+    "output_per_m": 0.18,
+    "source": "snapshot:pricing.json (from https://api.infero.xyz/v1/pricing)",
+    "fetched_at": "2026-12-02T00:47:25Z"
+   },
+   "infero-pinned": {
+    "input_per_m": 0.039,
+    "output_per_m": 0.18,
+    "source": "snapshot:pricing.json (from https://api.infero.xyz/v1/pricing)",
+    "fetched_at": "2026-12-02T00:47:25Z"
+   }
+  }
+ },
+ "summary": {
+  "targets": {
+   "infero-pinned": {
+    "requests": 100,
+    "successes": 98,
+    "success_rate": 0.98,
+    "error_rate": 0.02,
+    "errors_by_category": {
+     "server_error": 2
+    },
+    "latency_mean_ms": 762.0490923408024,
+    "latency_median_ms": 724.8705857261889,
+    "latency_p95_ms": 1351.4125930211915,
+    "input_tokens": 5930,
+    "output_tokens": 11805,
+    "total_estimated_cost_usd": 0.00235617,
+    "requests_without_cost": 0,
+    "avg_cost_per_success_usd": 2.4042551020408163e-05,
+    "accuracy": 0.9285714285714286,
+    "providers_seen": {
+     "deepinfra": 100
+    }
+   },
+   "infero-auto": {
+    "requests": 100,
+    "successes": 99,
+    "success_rate": 0.99,
+    "error_rate": 0.01,
+    "errors_by_category": {
+     "server_error": 1
+    },
+    "latency_mean_ms": 873.8464753381522,
+    "latency_median_ms": 806.1734010579037,
+    "latency_p95_ms": 1468.4976050013518,
+    "input_tokens": 5991,
+    "output_tokens": 12112,
+    "total_estimated_cost_usd": 0.002413809,
+    "requests_without_cost": 0,
+    "avg_cost_per_success_usd": 2.438190909090909e-05,
+    "accuracy": 0.8888888888888888,
+    "providers_seen": {
+     "deepinfra": 59,
+     "novita": 28,
+     "venice": 13
+    }
+   },
+   "direct": {
+    "requests": 100,
+    "successes": 100,
+    "success_rate": 1.0,
+    "error_rate": 0.0,
+    "errors_by_category": {},
+    "latency_mean_ms": 695.4540372948283,
+    "latency_median_ms": 655.0176200967032,
+    "latency_p95_ms": 1201.4157811197913,
+    "input_tokens": 6043,
+    "output_tokens": 12012,
+    "total_estimated_cost_usd": 0.0022656310000000006,
+    "requests_without_cost": 0,
+    "avg_cost_per_success_usd": 2.2656310000000006e-05,
+    "accuracy": 0.88,
+    "providers_seen": {
+     "deepinfra": 100
+    }
+   }
+  },
+  "vs_baseline": {
+   "infero-pinned": {
+    "cost_per_success_pct": 6.118564851947014,
+    "median_latency_pct": 10.664288026201943,
+    "p95_latency_pct": 12.485004297312807
+   },
+   "infero-auto": {
+    "cost_per_success_pct": 7.616417196397314,
+    "median_latency_pct": 23.076597685858378,
+    "p95_latency_pct": 22.230590614734915
+   }
+  },
+  "baseline": "direct"
+ },
+ "limitations": [
+  "Small samples: with 5-100 prompts per target, P95 latency rests on very few data points.",
+  "Latency is end-to-end from this machine (network + gateway + provider queue + generation). It varies by location, time of day and provider load.",
+  "Cost is an estimate: reported token usage x published list prices. It is not the billed amount. Cached-token discounts, batch discounts, rebates and top-up fees are not modelled.",
+  "Requests with an unknown price or missing token usage are excluded from cost totals (not counted as $0).",
+  "Accuracy only covers the narrow, deterministic tasks in this dataset. It is not a measure of overall model quality.",
+  "Automatic routing can pick a different provider for each request; the cheapest listed provider is not guaranteed to serve the next one.",
+  "Requests run sequentially (concurrency 1), so throughput under load was not tested."
+ ]
+}

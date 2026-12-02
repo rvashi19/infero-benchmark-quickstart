@@ -1,0 +1,16 @@
+[project]
+name = "infero-benchmark-quickstart"
+version = "0.1.0"
+description = "Independent community quickstart and benchmark for the Infero inference gateway"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
